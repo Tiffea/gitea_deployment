@@ -1,4 +1,4 @@
-#-----------------------configuration-----------------------------------------------#
+
 terraform {
   required_providers {
     aws = {
@@ -7,13 +7,11 @@ terraform {
     }
   }
 }
-#area of responsability
+
 provider "aws" {
   region = "il-central-1"
 }
-#####################################################
 
-#-------------server hardware and software configuration-------------------------#
 resource "aws_instance" "gitea-server" {
   ami                    = "ami-0506b59d9221d1dfe" #(need backets) find using sn aws doc/aws ec2 launch instance or a terraform plugin
   instance_type          = "t3.small"              #basic and free version
@@ -24,10 +22,10 @@ resource "aws_instance" "gitea-server" {
     Project = "yes"
   }
 }
-#-------------------set security group rules---------------------------------------#
+
 resource "aws_security_group" "gitea_sg" {
   name        = "gitea-secgroup"
-  description = "this is what these rules are about..."
+  description = "security group for gitea server"
   #SHH for connection
   ingress {
     from_port   = 22
@@ -88,3 +86,4 @@ resource "aws_key_pair" "gitea_key" {
 
 # you need to set required_providers and required_version - terraform
 #"~> 5.92" means 5.92 or higher up to 6.0
+#check pipeline is working

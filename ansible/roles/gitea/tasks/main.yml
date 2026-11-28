@@ -1,7 +1,14 @@
 ---
-- name: clone repository #warning you must have an actual version on main branch
-  git:
-    repo: https://github.com/tiffea/gitea_deployment.git
-    dest: /home/ubuntu/gitea_deployment
-    version: demo
-    update: yes
+  - name: copy compose file
+    copy:
+      src: docker-compose.yml
+      dest: /home/ubuntu/gitea_deployment
+
+  - name: create .env with database password
+    copy:
+      content: "POSTGRES_PASSWORD={{ lookup('env', 'GITEA_DB_PASSWORD') }}\n"
+      dest: /home/ubuntu/gitea_deployment/.env
+      owner: ubuntu
+      group: ubuntu
+      mode: "0600"
+    no_log: true
