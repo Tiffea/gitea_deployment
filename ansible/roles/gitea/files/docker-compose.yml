@@ -5,7 +5,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      DATABASE_URL: giteaDB:postgresql@123@db:5432/gitea
+      DATABASE_URL: giteaDB:${POSTGRES_PASSWORD}@db:5432/gitea
       #NOTICE: ISSUE
     depends_on:
       - db
@@ -17,7 +17,7 @@ services:
     environment:
       - POSTGRES_USER=giteaDB
       #user to log in postgres
-      - POSTGRES_PASSWORD=postgresql@123
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
       #password to log in postgres
       - POSTGRES_DB=gitea
       #create a bd called gitea in the volume

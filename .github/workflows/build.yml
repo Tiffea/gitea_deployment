@@ -29,5 +29,7 @@ jobs:
 
       - name: deploy with ansible
         working-directory: ansible
+        env:
+          GITEA_DB_PASSWORD: ${{ secrets.GITEA_DB_PASSWORD }}
         run: |
           ansible-playbook -i inventory.ini site.yml
